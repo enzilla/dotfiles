@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contract First"
+  short_description: "Keep client-server contracts aligned"
+  default_prompt: "Use $contract-first to define and verify the client-server contract for this feature before implementation."

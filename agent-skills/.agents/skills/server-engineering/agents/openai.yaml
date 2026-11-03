@@ -1,0 +1,4 @@
+interface:
+  display_name: "Server Engineering"
+  short_description: "Build secure server features"
+  default_prompt: "Use $server-engineering to implement this backend change with validation, authorization, and reliable errors."

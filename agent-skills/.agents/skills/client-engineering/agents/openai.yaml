@@ -1,0 +1,4 @@
+interface:
+  display_name: "Client Engineering"
+  short_description: "Build resilient client features"
+  default_prompt: "Use $client-engineering to implement this client feature with complete UI states and boundary tests."

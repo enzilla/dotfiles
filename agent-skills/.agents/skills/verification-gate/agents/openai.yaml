@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verification Gate"
+  short_description: "Verify changes with evidence"
+  default_prompt: "Use $verification-gate to select and run the right checks before declaring this change complete."
