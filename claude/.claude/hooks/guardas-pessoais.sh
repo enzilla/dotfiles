@@ -3,34 +3,40 @@
 input=$(cat)
 tool=$(jq -r '.tool_name' <<<"$input")
 
+# Guardas extras (ex.: de trabalho) em ~/.claude/hooks.d/*.sh recebem o mesmo input; exit 2 de qualquer uma bloqueia.
+for extra in "$HOME"/.claude/hooks.d/*.sh; do
+  [ -r "$extra" ] || continue
+  bash "$extra" <<<"$input" || exit $?
+done
+
+bloquear() {
+  echo "$1 Não contorne; pergunte." >&2
+  exit 2
+}
+
 case "$tool" in
   Bash)
     cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
-    if grep -Eq 'git[[:space:]]+tag([[:space:]].*)?[[:space:]](-a|--annotate|-m|-s|--sign)([[:space:]]|$)' <<<"$cmd"; then
-      echo "Tag anotada bloqueada: ela quebra o workflow de release. Crie a release pelo fluxo oficial (gh release create / workflow)." >&2
-      exit 2
-    fi
     if grep -Eq 'git[[:space:]]+push([[:space:]].*)?[[:space:]]HEAD([[:space:]:]|$)' <<<"$cmd"; then
-      echo "Push por HEAD bloqueado: empurre pelo nome da branch (git push origin <branch>:<branch>)." >&2
-      exit 2
+      bloquear "Push por HEAD bloqueado: empurre pelo nome da branch (git push origin <branch>:<branch>)."
+    fi
+    # Pipe esconde o exit code do teste: `go test ./... | tail && git commit` commita com teste vermelho.
+    # Redirecionamentos (2>&1, &>) saem antes, para o & deles não parecer separador de comando.
+    semredir=$(sed -E 's/[0-9]*>&[0-9-]+//g; s/&>>?/>/g' <<<"$cmd")
+    if grep -Eq '\|[^|&;]*&&[[:space:]]*(.*[;&][[:space:]]*)?git[[:space:]]+(commit|push)\b' <<<"$semredir" \
+      && grep -Eq '(test|vitest|jest|pytest|lint|vet|tsc|typecheck|build|check)\b[^|;&]*\|[^|]' <<<"$semredir" \
+      && ! grep -Eq 'pipefail' <<<"$cmd"; then
+      bloquear "Teste com pipe antes de git commit/push bloqueado: o pipe esconde a falha. Rode o teste sozinho (ou com set -o pipefail), leia o resultado e só depois commite em outra chamada."
     fi
     # Segredos: despejo do ambiente, leitura de .env (exceto .example) e echo de variável sensível.
     segredo=""
-    grep -Eq '(^|[;&|[:space:]])(env|printenv|export -p|set)[[:space:]]*($|[;&|])' <<<"$cmd" && segredo="despejo do ambiente"
+    grep -Eq '(^|[;&]|\|[[:space:]]|\$\()[[:space:]]*(env|printenv|export -p|set)[[:space:]]*($|[;&|)])' <<<"$cmd" && segredo="despejo do ambiente"
     grep -Eq '\b(cat|less|more|head|tail|bat|source|\.)[[:space:]][^|;&]*\.env(\.[A-Za-z0-9_-]+)?([[:space:]"'"'"']|$)' <<<"$cmd" \
       && ! grep -Eq '\.env\.(example|sample|template)' <<<"$cmd" && segredo="leitura de .env"
     grep -Eq '(echo|printf|printenv)[^|;&]*\$\{?[A-Z0-9_]*(DSN|KEY|TOKEN|SECRET|PASSWORD|PASSWD|PASS|CREDENTIALS?)\b' <<<"$cmd" && segredo="impressão de variável sensível"
     grep -Eq 'gcloud[[:space:]]+secrets[[:space:]]+versions[[:space:]]+access' <<<"$cmd" && segredo="leitura de segredo do GSM"
     if [ -n "$segredo" ]; then
-      echo "Bloqueado ($segredo): não imprima segredos. Mostre só os nomes (ex.: grep -o '^[A-Z_]*=' .env) ou teste a presença com [ -n \"\$VAR\" ]." >&2
-      exit 2
-    fi
-    ;;
-  Edit|Write|MultiEdit)
-    f=$(jq -r '.tool_input.file_path // empty' <<<"$input")
-    if [[ "$f" == */migrations/* ]] && git -C "$(dirname "$f")" ls-files --error-unmatch "$f" >/dev/null 2>&1; then
-      echo "Migration versionada não se edita (produção). Crie uma migration nova em vez de alterar $f." >&2
-      exit 2
+      bloquear "Bloqueado ($segredo): não imprima segredos. Mostre só os nomes (ex.: grep -o '^[A-Z_]*=' .env) ou teste a presença com [ -n \"\$VAR\" ]."
     fi
     ;;
 esac
