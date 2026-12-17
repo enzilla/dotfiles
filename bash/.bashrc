@@ -217,8 +217,8 @@ __git_complete gss _git_stash
 # pnpm
 export PNPM_HOME="/home/enzo/.local/share/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
 
@@ -257,3 +257,11 @@ if [[ -z $WAYLAND_DISPLAY && -n $XDG_RUNTIME_DIR ]]; then
   done
   unset _wl_sock
 fi
+
+# "tmux a" sempre entra na sessão "main" (cria se não existir).
+tmux() {
+  case "$*" in
+    a|at|attach|attach-session) command tmux new-session -A -s main ;;
+    *) command tmux "$@" ;;
+  esac
+}
