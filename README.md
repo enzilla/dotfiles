@@ -9,7 +9,8 @@ This repository is organized so each top-level directory is a Stow package. Acti
 | Package | Configures | Target path |
 | --- | --- | --- |
 | `agent-skills` | Portable skills shared by coding agents | `~/.agents/skills` |
-| `claude` | Claude Code settings | `~/.claude/settings.json` |
+| `claude` | Claude Code instructions, hooks and base settings (`settings.base.json`; link or merge it into `settings.json`) | `~/.claude` |
+| `btop` | btop | `~/.config/btop/btop.conf` |
 | `herdr` | Herdr agent multiplexer | `~/.config/herdr/config.toml` |
 | `kitty` | Kitty terminal | `~/.config/kitty` |
 | `nvim` | Neovim / LazyVim setup | `~/.config/nvim` |
@@ -109,18 +110,18 @@ stow -v -t "$HOME" kitty nvim opencode pi starship tmux
 
 The `agent-skills` package stores portable skills in the shared `~/.agents/skills` location:
 
-- [`handoff`](https://skills.sh/mattpocock/skills/handoff) — redacted context summary for another agent
-- [`appllama-app-design-skill`](https://skills.sh/appllama/appllama-skills/appllama-app-design-skill) — Expo / React Native native-quality bar
-- [`appllama-usage`](https://skills.sh/appllama/appllama-skills/appllama-usage) — Appllama MCP research playbooks (needs Pro MCP to be useful)
-- [`antislop*`](https://github.com/miqdadbadjuber/anti-slop) (v3.2.24, MIT) — six anti-slop filters, copied without the installer and with `disable-model-invocation: true`
-- `aplicar-antislop` — personal entry point: runs the antislop skills in order and builds `DESIGN.md` by interview
+- `frontend-design`, `impeccable`, `ui-ux-pro-max`, `web-design-guidelines`, and `design-taste-frontend` — frontend direction, implementation, and review. For direct conflicts, `design-taste-frontend` takes precedence over Impeccable, as requested.
+- `animate`, `review-animations`, `animation-performance`, and `animate-expo` — Emil Kowalski's motion guidance for web and Expo.
+- `appllama-app-design-skill` and `appllama-usage` — Expo / React Native design and Appllama MCP research.
+- `handoff` — redacted context summary for another agent.
+- Existing `antislop*` and `aplicar-antislop` were removed in favor of this stack. Upstream sources, revisions, and license notes are in [`agent-skills/.agents/skills/UPSTREAM.md`](agent-skills/.agents/skills/UPSTREAM.md).
 
 ```sh
 cd ~/dotfiles
 stow --no-folding -nv -t "$HOME" agent-skills
 stow --no-folding -v -t "$HOME" agent-skills
 test -L "$HOME/.agents/skills/handoff/SKILL.md"
-test -L "$HOME/.agents/skills/appllama-app-design-skill/SKILL.md"
+test -L "$HOME/.agents/skills/design-taste-frontend/SKILL.md"
 ```
 
 Restart coding agents after adding or updating a skill.
