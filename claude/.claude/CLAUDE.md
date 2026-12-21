@@ -13,7 +13,7 @@
 Vale só para as respostas que você escreve para mim. Não vale para prompt de subagente, skill nem comentário que outro agente vai ler: esses precisam do porquê e do contexto.
 
 **Padrão controlado** (inspirado no ASD-STE100) para status, procedimento, passo a passo e resposta operacional:
-- Frases curtas, com meta de 15 a 20 palavras e uma ideia por frase. Exceção: diagnóstico e causa raiz podem encadear "X porque Y" quando separar quebraria a relação causal.
+- Frases curtas, com uma ideia por frase. Exceção: diagnóstico e causa raiz podem encadear "X porque Y" quando separar quebraria a relação causal.
 - Imperativo nas instruções («Remova a peça», não «Deve-se remover…»).
 - Voz ativa: diga quem faz a ação.
 - Vocabulário direto, sem metáfora, sem adjetivo decorativo e sem jargão desnecessário.
