@@ -1,0 +1,11 @@
+# Local Herdr state when an existing installation links the entire directory.
+/herdr/.config/herdr/*.log
+/herdr/.config/herdr/.plugins.lock
+/herdr/.config/herdr/release-notes.json
+/herdr/.config/herdr/session.json
+/herdr/.config/herdr/session-snapshots/
+
+# Pi runtime files in older directory-level Stow installations.
+/pi/.pi/agent/install/
+/pi/.pi/agent/bin/
+/pi/.pi/agent/crashes.json

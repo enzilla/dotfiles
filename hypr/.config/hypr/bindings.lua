@@ -9,10 +9,6 @@
 o.bind("SUPER + CTRL + G", "Google Messages",
   'omarchy-launch-or-focus-webapp "Google Messages" "https://messages.google.com/web/conversations"')
 
--- Nautilus no lugar do Files (folio) do Omarchy.
-o.rebind("SUPER + SHIFT + F", "File manager", o.launch("nautilus --new-window"))
-o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'uwsm-app -- nautilus --new-window "$(omarchy-cmd-terminal-cwd)"')
-
 -- Navegação estilo vim (as setas continuam valendo).
 o.rebind("SUPER + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
 o.rebind("SUPER + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
