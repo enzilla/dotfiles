@@ -215,7 +215,7 @@ alias gss='git stash show'
 __git_complete gss _git_stash
 
 # pnpm
-export PNPM_HOME="/home/enzo/.local/share/pnpm"
+export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
@@ -243,7 +243,7 @@ rabbitmq-clean-module-queues() {
 . "$HOME/.local/share/../bin/env"
 
 # Pi
-export PATH="/home/enzo/.local/share/pi-node/node-v22.23.0-linux-x64/bin:$PATH"
+export PATH="$HOME/.local/share/pi-node/node-v22.23.0-linux-x64/bin:$PATH"
 
 # O servidor do herdr sobe como serviço systemd fora da sessão gráfica, então
 # seus panes herdam um ambiente sem WAYLAND_DISPLAY e wl-paste/wl-copy falham —
@@ -257,11 +257,3 @@ if [[ -z $WAYLAND_DISPLAY && -n $XDG_RUNTIME_DIR ]]; then
   done
   unset _wl_sock
 fi
-
-# "tmux a" sempre entra na sessão "main" (cria se não existir).
-tmux() {
-  case "$*" in
-    a|at|attach|attach-session) command tmux new-session -A -s main ;;
-    *) command tmux "$@" ;;
-  esac
-}

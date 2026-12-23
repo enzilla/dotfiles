@@ -49,9 +49,12 @@ Clone the repository into your home directory:
 ```sh
 git clone <repo-url> ~/dotfiles
 cd ~/dotfiles
+git submodule update --init -- tmux/.config/tmux/plugins
 ```
 
 Replace `<repo-url>` with the SSH or HTTPS URL for this repository.
+
+Existing clones also need the submodule command above. It checks out the pinned tmux plugins, including TPM, Resurrect and Continuum. Run it before starting tmux. With the plugins loaded, Continuum saves every 15 minutes and restores on server startup. Use the tmux prefix followed by Ctrl-s to save before a reboot. `tmux a` attaches to an existing session. Use `tmux attach -t NAME` to select one explicitly.
 
 ## Activate A Config
 
@@ -96,14 +99,14 @@ stow -v -t "$HOME" kitty
 stow -v -t "$HOME" starship
 stow -v -t "$HOME" tmux
 stow -v -t "$HOME" opencode
-stow -v -t "$HOME" pi
+stow --no-folding -v -t "$HOME" pi
 ```
 
 Or activate everything currently in this repo:
 
 ```sh
-stow --no-folding -v -t "$HOME" agent-skills claude herdr
-stow -v -t "$HOME" kitty nvim opencode pi starship tmux
+stow --no-folding -v -t "$HOME" agent-skills claude herdr pi
+stow -v -t "$HOME" kitty nvim opencode starship tmux
 ```
 
 ## Agent Skills
@@ -199,7 +202,7 @@ Activate it safely:
 
 ```sh
 cd ~/dotfiles
-stow -nv -t "$HOME" pi
+stow --no-folding -nv -t "$HOME" pi
 ```
 
 If the dry run reports the current `settings.json`, `keybindings.json`, or Omarchy extension as a conflict, move only those files to a backup location first. Do not move `auth.json`, `sessions/`, or `npm/`.
@@ -207,7 +210,7 @@ If the dry run reports the current `settings.json`, `keybindings.json`, or Omarc
 Then install the pinned packages and restart Pi:
 
 ```sh
-stow -v -t "$HOME" pi
+stow --no-folding -v -t "$HOME" pi
 sh ~/.pi/agent/install-packages.sh
 ```
 
