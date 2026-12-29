@@ -136,6 +136,12 @@
             "type": "command",
             "command": "bash /home/enzo/.claude/hooks/pendencias-webhook.sh",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "[ ! -x ~/.config/tmux/resurrect-save ] || ~/.config/tmux/resurrect-save",
+            "timeout": 30,
+            "async": true
           }
         ]
       }

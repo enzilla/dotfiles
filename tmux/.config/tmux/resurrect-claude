@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Hook post-save-layout do tmux-resurrect: troca o comando salvo de cada pane do
+# Claude por "claude --resume <id>", para o restore reabrir a mesma conversa.
+# O id vem de ~/.claude/sessions/<pid>.json, que acompanha /clear e /resume.
+# Nenhum argumento original é mantido: um prompt seria reenviado e um bypass de
+# permissões voltaria sozinho no boot. Sem conversa a retomar, abre "claude" puro.
+set -u
+file=${1:?uso: resurrect-claude <arquivo do resurrect>}
+tab=$'\t'
+map=$(mktemp) out=$(mktemp)
+trap 'rm -f "$map" "$out"' EXIT
+
+while IFS=$tab read -r target pane_pid; do
+  for pid in "$pane_pid" $(pgrep -P "$pane_pid"); do
+    json=~/.claude/sessions/$pid.json
+    [ -f "$json" ] && [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = claude ] || continue
+    IFS=$tab read -r id cwd < <(jq -r '[.sessionId, .cwd] | join("\t")' "$json")
+    [[ $id =~ ^[0-9a-f-]{36}$ ]] || continue
+    # Sessão sem mensagens não tem transcrição, então não há o que retomar.
+    compgen -G "$HOME/.claude/projects/*/$id.jsonl" >/dev/null || continue
+    printf '%s\t%s\t%s\n' "$target" "${cwd// /\\ }" "claude --resume $id" >>"$map"
+    break
+  done
+done < <(tmux list-panes -a -F "#{session_name}:#{window_index}.#{pane_index}$tab#{pane_pid}")
+
+# ENVIRON em vez de -v: o awk -v interpretaria a barra dos espaços escapados.
+MAP=$map awk 'BEGIN { FS = OFS = "\t"; while ((getline l < ENVIRON["MAP"]) > 0) { split(l, a, "\t"); dir[a[1]] = a[2]; cmd[a[1]] = a[3] } }
+  $1 == "pane" { k = $2 ":" $3 "." $6
+    if (k in cmd) { $8 = ":" dir[k]; $11 = ":" cmd[k] }
+    else if ($10 == "claude" || $11 ~ /^:([^ ]*\/)?claude( |$)/) $11 = ":claude" }
+  { print }' "$file" >"$out" && [ -s "$out" ] && cat "$out" >"$file"
