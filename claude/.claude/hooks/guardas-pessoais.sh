@@ -17,12 +17,13 @@ bloquear() {
 case "$tool" in
   Bash)
     cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
-    if grep -Eq 'git[[:space:]]+push([[:space:]].*)?[[:space:]]HEAD([[:space:]:]|$)' <<<"$cmd"; then
+    # Redirecionamentos (2>&1, &>) saem antes, para o & deles não parecer separador de comando.
+    semredir=$(sed -E 's/[0-9]*>&[0-9-]+//g; s/&>>?/>/g' <<<"$cmd")
+    # Só o HEAD do próprio push conta: a busca para em ; & e |. Vale também para git -C <repo> push.
+    if grep -Eq 'git([[:space:]]+-C[[:space:]]+("[^"]*"|'"'[^']*'"'|[^[:space:];&|]+))*[[:space:]]+push([[:space:]][^;&|]*)?[[:space:]]HEAD([[:space:]:;&|]|$)' <<<"$semredir"; then
       bloquear "Push por HEAD bloqueado: empurre pelo nome da branch (git push origin <branch>:<branch>)."
     fi
     # Pipe esconde o exit code do teste: `go test ./... | tail && git commit` commita com teste vermelho.
-    # Redirecionamentos (2>&1, &>) saem antes, para o & deles não parecer separador de comando.
-    semredir=$(sed -E 's/[0-9]*>&[0-9-]+//g; s/&>>?/>/g' <<<"$cmd")
     if grep -Eq '\|[^|&;]*&&[[:space:]]*(.*[;&][[:space:]]*)?git[[:space:]]+(commit|push)\b' <<<"$semredir" \
       && grep -Eq '(test|vitest|jest|pytest|lint|vet|tsc|typecheck|build|check)\b[^|;&]*\|[^|]' <<<"$semredir" \
       && ! grep -Eq 'pipefail' <<<"$cmd"; then
