@@ -16,6 +16,6 @@ These folders are copied into `.agents/skills/` so GNU Stow can expose the same 
 | `systematic-debugging` | [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | `522986dabe61efd8bee711a6ffe30df679cf6195` | License included |
 | `tdd`, `grilling`, `setup-matt-pocock-skills`, `to-spec`, `to-tickets`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | `558baad362af1352fb24c7998d758ba15ed8d581` | License included |
 
-Ponytail is the local full-mode snapshot from Codex ([upstream](https://github.com/SuperCodeAgents/ponytail-skill), MIT, original commit unknown). Handoff preserves the local timestamp reminder.
+Handoff preserves the local timestamp reminder.
 
 UI UX Pro Max lives in the optional package. Local changes narrow activation descriptions and limit optional lookups. Impeccable defers marketing direction to Taste. Debugging refers to the shared tdd and verification-gate skills. Planning uses sibling files, local fact checks and permission-aware delegation. Optional search examples use the installed skill directory. Preserve these edits when refreshing upstream copies.

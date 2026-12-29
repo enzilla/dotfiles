@@ -139,7 +139,17 @@ test -f "$HOME/.agents/skills/design-taste-frontend/SKILL.md"
 
 Codex and AGY both discover the shared directory on Linux. Keep it as a real directory with a link per skill. Codex skipped individual SKILL.md links in local testing. Back up older per-file installations and private copies before switching. Keep provider-specific skills and system plugins separate.
 
-For Ponytail full mode, point the startup rules in `~/.codex/AGENTS.md` and `~/.gemini/config/GEMINI.md` at `~/.agents/skills/ponytail/SKILL.md`. Preserve existing rules. If AGY has the full Superpowers plugin enabled, `agy plugin disable superpowers` removes the duplicate debugging command and the rest of that plugin's commands. Restore with `agy plugin enable superpowers`.
+### Ponytail
+
+Install [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md) through each agent's plugin manager. Remove old startup instructions that open the shared Ponytail skill only after verifying the plugin. The plugin defaults to full mode.
+
+- Codex — run `codex plugin marketplace add DietrichGebert/ponytail`, then `codex plugin add ponytail@ponytail`. Review SessionStart and UserPromptSubmit individually in `/hooks`. Leave unrelated hooks unchanged. Start a new thread.
+- Claude Code — use `claude plugin marketplace add DietrichGebert/ponytail`, then `claude plugin install ponytail@ponytail`. Keep existing working installations.
+- Antigravity — use `agy plugin install https://github.com/DietrichGebert/ponytail`. The plugin supplies commands. For always-on behavior merge its AGENTS.md rules into your global GEMINI.md, preserving local instructions.
+- Grok Build — use the native plugin for commands. Verify discovery with `grok inspect`. Plugin discovery alone does not guarantee startup injection.
+- OpenCode and Pi — the repository configurations already declare the Ponytail package.
+
+If AGY has the full Superpowers plugin enabled, `agy plugin disable superpowers` removes the duplicate debugging command and the rest of that plugin's commands. Restore with `agy plugin enable superpowers`.
 
 Restart coding agents after adding or updating a skill.
 
