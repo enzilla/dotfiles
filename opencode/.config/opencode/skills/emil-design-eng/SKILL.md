@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: Emil Kowalski's philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use for UI implementation, visual polish, interaction design, and UI-code review.
+description: Explain Emil Kowalski’s design principles on request. Use the shared motion skills for implementation and review.
 ---
 
 # Design Engineering

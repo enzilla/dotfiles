@@ -18,12 +18,14 @@ Act as a dispatcher, not another design system. Infer the current phase from the
 
 | Current phase | Signals | Load |
 | --- | --- | --- |
-| Product/flow discovery | New or unclear workflow, navigation model, user journey, information architecture | `product-designer`, then `ui-ux-pro-max` |
-| Screen/component work | Building or changing a user-visible screen or component | `ui-ux-pro-max` |
-| Design-system work | Shared tokens, themes, component APIs, or repeated cross-screen inconsistency | `ui-ux-pro-max` + `ui-design-system` |
-| Motion/gesture work | Drag, swipe, sheet, spring, haptic, transition, or interruptible animation | `apple-design` + `emil-design-eng`; add `ui-ux-pro-max` when layout or accessibility also changes |
-| UI/code review | Reviewing existing React Native UI, hooks, state, accessibility, or maintainability | `ui-ux-pro-max` + `typescript-react-reviewer` |
-| Final polish | Behavior is complete and project checks pass; only consistency and micro-details remain | `polish` + `ui-ux-pro-max` |
+| Product/flow discovery | New or unclear workflow, navigation model, user journey, information architecture | `impeccable` for interaction design |
+| Screen/component work | Building or changing a user-visible screen or component | `impeccable` for design decisions. Reuse existing patterns for small fixes |
+| Design-system work | Shared tokens, themes, component APIs, or repeated cross-screen inconsistency | `impeccable` |
+| Motion/gesture work | Drag, swipe, sheet, spring, haptic, transition, or interruptible animation | `animate-expo` |
+| UI/code review | Reviewing existing React Native UI, hooks, state, accessibility, or maintainability | `client-engineering` for behavior or `impeccable` critique for UX |
+| Final polish | Behavior is complete and project checks pass; only consistency and micro-details remain | `impeccable` polish |
+
+If a skill is unavailable, use the project conventions and guardrails below. Use Appllama only for requested research with its MCP connected.
 
 Default to **screen/component work** for a clear implementation request. Do not run discovery for a small fix, create a design system for one screen, or polish unfinished behavior.
 

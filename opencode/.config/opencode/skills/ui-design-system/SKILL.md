@@ -1,9 +1,6 @@
 ---
 name: ui-design-system
-description: >
-  UI design system toolkit covering design tokens, component documentation,
-  responsive calculations, and developer handoff. Use for creating design
-  systems, maintaining visual consistency, or facilitating design-dev handoff.
+description: Generate design token artifacts and component documentation from an agreed system on request.
 license: MIT + Commons Clause
 metadata:
   version: 1.0.0

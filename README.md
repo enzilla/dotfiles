@@ -92,7 +92,8 @@ to:
 Activate one package at a time:
 
 ```sh
-stow --no-folding -v -t "$HOME" agent-skills
+mkdir -p "$HOME/.agents/skills"
+stow -v -t "$HOME" agent-skills
 stow --no-folding -v -t "$HOME" claude
 stow --no-folding -v -t "$HOME" herdr
 stow -v -t "$HOME" kitty
@@ -105,7 +106,9 @@ stow --no-folding -v -t "$HOME" pi
 Or activate everything currently in this repo:
 
 ```sh
-stow --no-folding -v -t "$HOME" agent-skills claude herdr pi
+stow --no-folding -v -t "$HOME" claude herdr pi
+mkdir -p "$HOME/.agents/skills"
+stow -v -t "$HOME" agent-skills
 stow -v -t "$HOME" kitty nvim opencode starship tmux
 ```
 
@@ -113,23 +116,36 @@ stow -v -t "$HOME" kitty nvim opencode starship tmux
 
 The `agent-skills` package stores portable skills in the shared `~/.agents/skills` location:
 
-- `frontend-design`, `impeccable`, `ui-ux-pro-max`, `web-design-guidelines`, and `design-taste-frontend` — frontend direction, implementation, and review. For direct conflicts, `design-taste-frontend` takes precedence over Impeccable, as requested.
+- `design-taste-frontend` for public sites and `impeccable` for product UI, native apps and design systems. Keep one visual direction per screen. Use Impeccable for requested critiques or polish. Its launcher may download a binary on first use. Use `web-design-guidelines` for compliance reviews.
+- `client-engineering` and `server-engineering` cover their respective implementations. Use `contract-first` when the shared interface changes.
+- `systematic-debugging` for unexplained failures, `tdd` for test-first work and `verification-gate` for final checks.
+- `humanizer` for prose editing and `seo` for search visibility.
 - `animate`, `review-animations`, `animation-performance`, and `animate-expo` — Emil Kowalski's motion guidance for web and Expo.
-- `appllama-app-design-skill` and `appllama-usage` — Expo / React Native design and Appllama MCP research.
+- Use `appllama-usage` for requested app research and `appllama-app-design-skill` for explicit benchmarking with the MCP connected.
+- Use `grilling` for an interview or `grill-with-docs` to record decisions too. AGY reserves `grill-me`. Use `domain-modeling` for vocabulary and ADRs, `codebase-design` for a module and `improve-codebase-architecture` for a repository review.
+- Optional reference library for explicit lookups only. Install separately with `stow -t "$HOME" agent-skills-optional` for UI UX Pro Max.
+- `setup-matt-pocock-skills` configures tracker conventions for `to-spec` and `to-tickets`.
 - `handoff` — redacted context summary for another agent.
-- Existing `antislop*` and `aplicar-antislop` were removed in favor of this stack. Upstream sources, revisions, and license notes are in [`agent-skills/.agents/skills/UPSTREAM.md`](agent-skills/.agents/skills/UPSTREAM.md).
+- Upstream sources, revisions, and license notes are in [`agent-skills/.agents/skills/UPSTREAM.md`](agent-skills/.agents/skills/UPSTREAM.md).
 
 ```sh
 cd ~/dotfiles
-stow --no-folding -nv -t "$HOME" agent-skills
-stow --no-folding -v -t "$HOME" agent-skills
-test -L "$HOME/.agents/skills/handoff/SKILL.md"
-test -L "$HOME/.agents/skills/design-taste-frontend/SKILL.md"
+mkdir -p "$HOME/.agents/skills"
+stow -nv -t "$HOME" agent-skills
+stow -v -t "$HOME" agent-skills
+test -f "$HOME/.agents/skills/handoff/SKILL.md"
+test -f "$HOME/.agents/skills/design-taste-frontend/SKILL.md"
 ```
+
+Codex and AGY both discover the shared directory on Linux. Keep it as a real directory with a link per skill. Codex skipped individual SKILL.md links in local testing. Back up older per-file installations and private copies before switching. Keep provider-specific skills and system plugins separate.
+
+For Ponytail full mode, point the startup rules in `~/.codex/AGENTS.md` and `~/.gemini/config/GEMINI.md` at `~/.agents/skills/ponytail/SKILL.md`. Preserve existing rules. If AGY has the full Superpowers plugin enabled, `agy plugin disable superpowers` removes the duplicate debugging command and the rest of that plugin's commands. Restore with `agy plugin enable superpowers`.
 
 Restart coding agents after adding or updating a skill.
 
 ## opencode
+
+Install `agent-skills` alongside `opencode` for shared planning, TDD and motion review. Remove obsolete links to the previous OpenCode copies before upgrading.
 
 The `opencode` package provides a shared global setup for all machines:
 

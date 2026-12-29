@@ -1,6 +1,6 @@
 ---
 name: review-and-refactor
-description: 'Review and refactor code in your project according to defined instructions'
+description: Use when the user explicitly asks for a combined code review and refactoring pass.
 ---
 
 ## Role

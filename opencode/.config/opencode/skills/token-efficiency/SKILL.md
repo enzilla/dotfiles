@@ -1,6 +1,6 @@
 ---
 name: token-efficiency
-description: Compressed communication using symbols and abbreviations. Use when context is limited or brevity is needed.
+description: Use only when explicitly asked for compressed symbolic communication.
 keywords:
   - compressed communication
   - abbreviations

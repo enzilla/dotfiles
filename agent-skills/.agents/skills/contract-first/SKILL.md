@@ -1,6 +1,6 @@
 ---
 name: contract-first
-description: Define, change, and verify client-server contracts before implementation. Use for new endpoints, server actions, shared types, API response changes, database-backed features, or bugs caused by client/server drift.
+description: Define or change a shared client-server interface, or resolve drift between its consumers and producers.
 ---
 
 # Contract first

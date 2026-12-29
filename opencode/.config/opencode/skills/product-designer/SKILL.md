@@ -1,10 +1,6 @@
 ---
 name: product-designer
-description: >
-  Product design across UI/UX, design systems, prototyping, and user research.
-  Use when creating user journey maps, building wireframes, defining design
-  tokens and component systems, planning usability tests, or establishing
-  design principles.
+description: Plan user research, journey maps and product discovery before visual design.
 license: MIT + Commons Clause
 metadata:
   version: 1.0.0
