@@ -1,6 +1,8 @@
 {
+  "collapseChangelog": true,
+  "quietStartup": true,
   "lastChangelogVersion": "0.85.1",
-  "theme": "dark",
+  "theme": "kanagawa-violet",
   "defaultProvider": "xai",
   "defaultModel": "grok-4.6",
   "defaultThinkingLevel": "xhigh",

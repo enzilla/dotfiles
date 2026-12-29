@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Salva o layout do tmux. Chamado pelo hook Stop do Claude Code e pelo continuum.
+# O arquivo salvo tem o segundo no nome: dois saves no mesmo segundo se sobrescrevem
+# e podem apagar o alvo de "last". Por isso a trava fica presa por mais de 1 s.
+[ -n "${TMUX:-}" ] || exit 0 # Claude fora do tmux (ex.: herdr)
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/tmux-resurrect-save.lock"
+flock -w 20 9 || exit 0
+~/.config/tmux/plugins/tmux-resurrect/scripts/save.sh quiet >/dev/null 2>&1
+sleep 1.1
