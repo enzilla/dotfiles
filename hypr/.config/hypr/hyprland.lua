@@ -27,3 +27,31 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
+
+-- TailRemote em foco: suspende os atalhos locais, para que cheguem à máquina remota.
+-- SUPER + Escape devolve os atalhos locais até a janela perder e recuperar o foco.
+hl.define_submap("tailremote", function()
+  hl.bind("SUPER + Escape", hl.dsp.submap("reset"))
+end)
+
+-- Só age na transição: window.title dispara para qualquer janela e, sem isto,
+-- reativaria o submap logo depois do SUPER + Escape.
+local tailremote_focused = false
+
+local function update_tailremote()
+  local window = hl.get_active_window()
+  local focused = window ~= nil and (window.title or ""):find(" · TailRemote", 1, true) ~= nil
+  if focused == tailremote_focused then return end
+  tailremote_focused = focused
+
+  local current = hl.get_current_submap()
+  if focused and current == "" then
+    hl.dispatch(hl.dsp.submap("tailremote"))
+  elseif not focused and current == "tailremote" then
+    hl.dispatch(hl.dsp.submap("reset"))
+  end
+end
+
+hl.on("window.active", update_tailremote)
+hl.on("window.title", update_tailremote)
+hl.on("config.reloaded", update_tailremote)
