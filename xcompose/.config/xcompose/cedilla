@@ -1,0 +1,3 @@
+# US International: ' + c types ç instead of ć
+<dead_acute> <c> : "ç" ccedilla
+<dead_acute> <C> : "Ç" Ccedilla

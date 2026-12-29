@@ -19,6 +19,7 @@ This repository is organized so each top-level directory is a Stow package. Acti
 | `secret-broker` | Bitwarden secret broker for agents (MCP stdio + CLI) and its Pi MCP registration | `~/.local/lib/secret-broker`, `~/.local/bin/secret-broker`, `~/.config/mcp` |
 | `starship` | Starship prompt | `~/.config/starship.toml` |
 | `tmux` | tmux and tmux plugins | `~/.config/tmux` |
+| `xcompose` | `'` + `c` types ç on the US International layout | `~/.config/xcompose/cedilla` |
 
 ## Requirements
 
@@ -178,6 +179,18 @@ MCP servers are included as disabled templates because they may require network 
 The default workbench auto-approves ordinary tool use. Explicit denials still protect secret paths and destructive shell commands; the built-in plan and explore agents retain their edit blocks without prompting for shell access.
 
 After changing any opencode config, agent, command, skill, plugin, or MCP file, quit and restart opencode. Running sessions keep the config loaded at startup.
+
+## XCompose
+
+`~/.XCompose` stays local because it holds personal expansions such as name and email. The package only ships the cedilla rule. Link it, then include it from `~/.XCompose` after any other `include`, since later rules win:
+
+```sh
+cd ~/dotfiles
+stow --no-folding -v -t "$HOME" xcompose
+[ -e ~/.XCompose ] || echo 'include "%L"' > ~/.XCompose
+grep -q xcompose/cedilla ~/.XCompose || printf '\ninclude "%%H/.config/xcompose/cedilla"\n' >> ~/.XCompose
+omarchy-restart-xcompose # Omarchy only; elsewhere restart the input method or log in again
+```
 
 ## Herdr
 
