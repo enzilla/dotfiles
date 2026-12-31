@@ -46,7 +46,7 @@
     "supabase": {
       "type": "remote",
       "url": "https://mcp.supabase.com/mcp?project_ref=ndmfmpcuhemirwhjthva&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching",
-      "enabled": true,
+      "enabled": false,
       "timeout": 30000
     }
   },
@@ -67,8 +67,9 @@
   },
   "compaction": {
     "auto": true,
-    "prune": true,
-    "tail_turns": 8
+    "background": false,
+    "keep": { "tokens": 15000 },
+    "buffer": "85%"
   },
   "experimental": {
     "mcp_timeout": 15000
